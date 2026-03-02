@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Aleesha 🎉</title>
+
+<!-- Urdu Font -->
+<link href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Comic Sans MS', cursive;
+  background: linear-gradient(to bottom right, #ffc0cb, #ffb6c1);
+  overflow: hidden;
+  text-align: center;
+}
+
+.screen {
+  display: none;
+  padding-top: 100px;
+}
+
+.active {
+  display: block;
+}
+
+h1, h2, h3 {
+  color: #d63384;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 20px;
+  border-radius: 30px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+  margin: 10px;
+}
+
+#yesBtn {
+  background-color: #ff69b4;
+  color: white;
+}
+
+#noBtn {
+  background-color: white;
+  color: #ff1493;
+  position: absolute;
+}
+
+.falling {
+  position: fixed;
+  top: -50px;
+  font-size: 30px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+  }
+}
+
+.letter {
+  background: white;
+  padding: 30px;
+  margin: 50px auto;
+  width: 75%;
+  border-radius: 20px;
+  display: none;
+  box-shadow: 0 0 20px pink;
+}
+
+.urdu {
+  font-family: 'Noto Nastaliq Urdu', serif;
+  font-size: 28px;
+  direction: rtl;
+  margin-top: 20px;
+  color: #c2185b;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Birthday Music -->
+<audio id="bgMusic" autoplay loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_115b9b89d5.mp3?filename=happy-birthday-to-you-piano-version-11205.mp3" type="audio/mpeg">
+</audio>
+
+<div id="screen1" class="screen active">
+  <h1>Hey Samreen 🎉💓 Are you excited ??</h1>
+  <h2>It's your Birthday 🎂</h2>
+  <h3>You want gift? 🎁</h3>
+  <button id="yesBtn" onclick="yesClick()">Yes</button>
+  <button id="noBtn">No</button>
+</div>
+
+<div id="screen2" class="screen">
+  <h1>I make you fool 😜</h1>
+  <h2>No gift for you 😂</h2>
+  <button onclick="reveal()">Reveal Truth 💌</button>
+</div>
+
+<div id="screen3" class="screen">
+  <button onclick="openLetter()">Open Letter 💖</button>
+  <div class="letter" id="letter">
+    <h2>Happy Birthday SAMREEN 🎉🎁</h2>
+    <p>
+    Wishing you a very happy birthday my cuto Best Friend....  
+    May your year ahead be filled with laughter, love, and all your favorite things! 🎈🎁🥂  
+    May Allah give you a lot of success and happiness 😊💓  
+    Always be happy 😊  
+    I'm always with you 🤌💞  
+    Again "HAPPIEST BIRTHDAY TO SAMREEN" 🎂🎈  
+    </p>
+
+    <!-- Urdu Poetry -->
+    <div class="urdu">
+      تم جیو ہزاروں سال، سال کے دن ہوں پچاس ہزار 💖<br>
+      ہر سال کے دن ہوں خوشیوں سے بھرپور اور بہار 🌸
+    </div>
+
+    <p><br>
+    Ek or saaaal budhiii hony k qareeb ho gye ho Mubarak ho 😂🤣
+    </p>
+  </div>
+</div>
+
+<script>
+let yesSize = 20;
+
+document.getElementById("noBtn").addEventListener("mouseover", function() {
+  this.style.top = Math.random() * window.innerHeight + "px";
+  this.style.left = Math.random() * window.innerWidth + "px";
+});
+
+function yesClick() {
+  yesSize += 8;
+  document.getElementById("yesBtn").style.fontSize = yesSize + "px";
+  if (yesSize > 50) {
+    document.getElementById("screen1").classList.remove("active");
+    document.getElementById("screen2").classList.add("active");
+  }
+}
+
+function reveal() {
+  document.getElementById("screen2").classList.remove("active");
+  document.getElementById("screen3").classList.add("active");
+}
+
+function openLetter() {
+  document.getElementById("letter").style.display = "block";
+  startHearts();
+}
+
+function createFalling(item) {
+  const el = document.createElement("div");
+  el.className = "falling";
+  el.innerHTML = item;
+  el.style.left = Math.random() * window.innerWidth + "px";
+  el.style.animationDuration = (3 + Math.random() * 5) + "s";
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 8000);
+}
+
+function startHearts() {
+  setInterval(() => createFalling("💖"), 300);
+  setInterval(() => createFalling("🌹"), 500);
+}
+
+setInterval(() => createFalling("🎈"), 800);
+setInterval(() => createFalling("🎀"), 1200);
+</script>
+
+</body>
+</html>
